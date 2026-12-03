@@ -1,8 +1,8 @@
 # ReadSpace (ЛР №12)
 
-Адаптивний лендинг читацького клубу ReadSpace з інтегрованими динамічними медіакомпонентами на чистому JavaScript (Vanilla JS) через CDN.
+Адаптивний лендинг читацького клубу ReadSpace з інтегрованими динамічними медіакомпонентами на чистому JavaScript (Vanilla JS).
 
-## Інтегровані JS-бібліотеки (CDN)
+## Інтегровані JS-бібліотеки (self-hosted, `assets/vendor`)
 
 - **Swiper.js v11** — інтерактивний адаптивний слайдер у секції відгуків (`#reviews`): 6 слайдів, нескінченний цикл (`loop`), автопрогортання (`autoplay`) із зупинкою при наведенні курсора (`pauseOnMouseEnter`), стрілки навігації, клікабельна пагінація та брейкпоінти (`1 / 2 / 3` слайди).
 - **Typed.js v3** — ефект друку тексту в заголовку Hero-блоку (`#hero-typed`): фрази «за настроєм», «у вільну хвилину», «українською» друкуються по черзі в циклі (`loop`); для `prefers-reduced-motion` анімацію вимкнено.
@@ -16,8 +16,9 @@
 
 ## Структура проєкту
 
-- `index.html` — головна сторінка лендингу з CDN-підключенням Swiper.js, Fancybox та Typed.js;
-- `assets/css/widgets.css` — стилі для слайдера відгуків, запобігання FOUC до ініціалізації та сітки галереї;
+- `index.html` — головна сторінка лендингу з підключенням Swiper.js, Fancybox та Typed.js з `assets/vendor`;
+- `<style>` у `<head>` — стилі слайдера відгуків, галереї та Typed.js (вбудовано, щоб не було окремого блокуючого запиту);
+- `assets/vendor/` — self-hosted бібліотеки Swiper.js 11.2.10, Fancybox 5.0.36, Typed.js 3.0.0 (версія в шляху → довге кешування);
 - `assets/js/widgets.js` — ініціалізація Swiper.js, Fancybox та Typed.js усередині `DOMContentLoaded`;
 - `assets/js/widget.js` — планувальник читання (ЛР №11);
 - `assets/js/validation.js` — клієнтська валідація форми зворотного зв’язку;
@@ -25,7 +26,7 @@
 
 ## Аудит та CI/CD (ЛР №12)
 
-- Аудит Google Lighthouse (Mobile) і оптимізація: AVIF для hero, неблокуючі CDN-стилі, явні розміри зображень, семантичні кнопки слайдера, сенсорні цілі 48×48, canonical, Open Graph, `robots.txt`, `sitemap.xml`, кешування у `vercel.json`.
+- Аудит Google Lighthouse (Mobile) і оптимізація: AVIF для hero, неблокуючі стилі бібліотек, self-hosted бібліотеки та мініатюра відео (AVIF/WebP), вбудовані стилі віджетів, відкладена ініціалізація слайдера, явні розміри зображень, семантичні кнопки слайдера, сенсорні цілі 48×48, canonical, Open Graph, `robots.txt`, `sitemap.xml`, кешування у `vercel.json`.
 - CI/CD: `.github/workflows/deploy.yml` — після `push` у `main` виконується перевірка (test) і деплой на Vercel (deploy). Секрети: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 - Сайт: https://readspace-lr12.vercel.app/
 

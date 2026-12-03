@@ -1,43 +1,62 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Ініціалізація слайдера відгуків (Swiper.js v11)
-  if (typeof Swiper !== "undefined" && document.querySelector(".reviews-swiper")) {
-    new Swiper(".reviews-swiper", {
-      loop: true,
-      speed: 600,
-      spaceBetween: 20,
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-      pagination: {
-        el: ".reviews-swiper .swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".reviews-swiper .swiper-button-next",
-        prevEl: ".reviews-swiper .swiper-button-prev",
-      },
-      a11y: {
-        prevSlideMessage: "Попередній відгук",
-        nextSlideMessage: "Наступний відгук",
-        paginationBulletMessage: "Перейти до відгуку {{index}}",
-      },
-      breakpoints: {
-        320: {
-          slidesPerView: 1,
-          spaceBetween: 16,
+  // 1. Слайдер відгуків (Swiper.js v11): ініціалізується, коли секція наближається до екрана,
+  //    щоб вимірювання макета (reflow) не припадало на завантаження сторінки
+  const reviewsSlider = document.querySelector(".reviews-swiper");
+  if (typeof Swiper !== "undefined" && reviewsSlider) {
+    const initReviews = () => {
+      new Swiper(".reviews-swiper", {
+        loop: true,
+        speed: 600,
+        spaceBetween: 20,
+        autoplay: {
+          delay: 3500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
         },
-        768: {
-          slidesPerView: 2,
-          spaceBetween: 20,
+        pagination: {
+          el: ".reviews-swiper .swiper-pagination",
+          clickable: true,
         },
-        1024: {
-          slidesPerView: 3,
-          spaceBetween: 24,
+        navigation: {
+          nextEl: ".reviews-swiper .swiper-button-next",
+          prevEl: ".reviews-swiper .swiper-button-prev",
         },
-      },
-    });
+        a11y: {
+          prevSlideMessage: "Попередній відгук",
+          nextSlideMessage: "Наступний відгук",
+          paginationBulletMessage: "Перейти до відгуку {{index}}",
+        },
+        breakpoints: {
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 16,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 24,
+          },
+        },
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            initReviews();
+          }
+        },
+        { rootMargin: "300px 0px" },
+      );
+      observer.observe(reviewsSlider);
+    } else {
+      initReviews();
+    }
   }
 
   // 2. Ініціалізація модальної галереї (Fancybox v5)
