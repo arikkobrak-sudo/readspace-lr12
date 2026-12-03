@@ -604,15 +604,12 @@
               aria-label="Відтворити відео «Як читати більше книг» (YouTube)"
             >
               <picture class="block size-full">
-                <source
-                  srcset="assets/images/video-cover-480.avif 480w, assets/images/video-cover-800.avif 800w"
-                  sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)"
-                  type="image/avif"
-                />
+                <!-- На телефонах достатньо 480 px (мініатюра під затемненням), на ширших екранах — 800 px -->
+                <source media="(max-width: 767px)" srcset="assets/images/video-cover-480.avif" type="image/avif" />
+                <source media="(max-width: 767px)" srcset="assets/images/video-cover-480.webp" type="image/webp" />
+                <source srcset="assets/images/video-cover-800.avif" type="image/avif" />
                 <img
                   src="assets/images/video-cover-800.webp"
-                  srcset="assets/images/video-cover-480.webp 480w, assets/images/video-cover-800.webp 800w"
-                  sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)"
                   alt=""
                   width="800"
                   height="450"
