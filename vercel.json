@@ -3,7 +3,7 @@
   "git": { "deploymentEnabled": false },
   "headers": [
     {
-      "source": "/assets/(images|fonts|icons)/(.*)",
+      "source": "/assets/(images|fonts|icons|vendor)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
