@@ -16,10 +16,10 @@
 
 ## Структура проєкту
 
-- `index.html` — головна сторінка лендингу з підключенням Swiper.js, Fancybox та Typed.js з `assets/vendor`;
+- `index.html` — головна сторінка лендингу з підключенням бібліотек з `assets/vendor`;
 - `<style>` у `<head>` — стилі слайдера відгуків, галереї та Typed.js (вбудовано, щоб не було окремого блокуючого запиту);
 - `assets/vendor/` — self-hosted бібліотеки Swiper.js 11.2.10, Fancybox 5.0.36, Typed.js 3.0.0 (версія в шляху → довге кешування);
-- `assets/js/widgets.js` — ініціалізація Swiper.js, Fancybox та Typed.js усередині `DOMContentLoaded`;
+- `assets/js/widgets.js` — ініціалізація Typed.js; скрипти Swiper.js і Fancybox підвантажуються й ініціалізуються, коли відповідна секція наближається до екрана (`IntersectionObserver`);
 - `assets/js/widget.js` — планувальник читання (ЛР №11);
 - `assets/js/validation.js` — клієнтська валідація форми зворотного зв’язку;
 - `assets/images/` — графічні активи ReadSpace (обкладинки, аватари, логотип).

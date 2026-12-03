@@ -24,7 +24,7 @@
     <!-- Шрифт Inter (self-hosted, variable): без запитів до Google Fonts -->
     <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Бібліотеки self-hosted (assets/vendor, версія в шляху → довге кешування); їхні стилі не блокують рендер -->
+    <!-- Бібліотеки self-hosted (assets/vendor, версія в шляху → довге кешування); стилі не блокують рендер, скрипти Swiper і Fancybox підвантажує widgets.js біля відповідних секцій -->
     <link rel="stylesheet" href="assets/vendor/swiper-11.2.10/swiper-bundle.min.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="assets/vendor/fancybox-5.0.36/fancybox.css" media="print" onload="this.media='all'" />
     <noscript>
@@ -1580,8 +1580,6 @@
     </div>
 
     <!-- JS-бібліотеки через CDN (перед закриттям </body>) + ініціалізація -->
-    <script src="assets/vendor/swiper-11.2.10/swiper-bundle.min.js" defer></script>
-    <script src="assets/vendor/fancybox-5.0.36/fancybox.umd.js" defer></script>
     <script src="assets/vendor/typed-3.0.0/typed.umd.js" defer></script>
     <script src="assets/js/widgets.js" defer></script>
     <script src="assets/js/validation.js" defer></script>
